@@ -1,0 +1,13 @@
+Correção aplicada no iOS:
+- uso do callback atual locationManagerDidChangeAuthorization;
+- leitura do status pela instância locationManager.authorizationStatus;
+- opt-in do cinterop aplicado ao arquivo iOS;
+- manutenção das permissões de câmera e localização no Info.plist.
+
+Depois de abrir o projeto:
+1. Feche o Xcode.
+2. Na raiz, execute: ./gradlew clean
+3. Apague o DerivedData do Xcode.
+4. Abra iosApp/iosApp.xcodeproj e compile novamente.
+
+A câmera não funciona no simulador. Para testar a captura, use um iPhone físico.

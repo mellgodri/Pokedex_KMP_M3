@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CADisableMinimumFrameDurationOnPhone</key>
+    <true/>
+    <key>NSCameraUsageDescription</key>
+    <string>A Pokédex usa a câmera para registrar a foto do treinador com o Pokémon ou do local da captura.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>A Pokédex usa sua localização para salvar as coordenadas exatas do momento da captura.</string>
+</dict>
+</plist>

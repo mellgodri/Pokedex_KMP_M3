@@ -1,0 +1,55 @@
+CREATE TABLE pokemon_cache (
+    id INTEGER NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    image_url TEXT NOT NULL,
+    types TEXT NOT NULL
+);
+
+CREATE TABLE favorite_pokemon (
+    id INTEGER NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    image_url TEXT NOT NULL,
+    types TEXT NOT NULL,
+    captured_at TEXT NOT NULL,
+    saved_at INTEGER NOT NULL,
+    latitude REAL,
+    longitude REAL,
+    photo_path TEXT
+);
+
+countPokemonCache:
+SELECT COUNT(*) FROM pokemon_cache;
+
+upsertPokemonCache:
+INSERT OR REPLACE INTO pokemon_cache(id, name, image_url, types)
+VALUES (?, ?, ?, ?);
+
+selectPokemonPage:
+SELECT id, name, image_url, types
+FROM pokemon_cache
+WHERE (:query = '' OR LOWER(name) LIKE '%' || LOWER(:query) || '%')
+  AND (:type IS NULL OR LOWER(types) LIKE '%' || LOWER(:type) || '%')
+ORDER BY id
+LIMIT :limit OFFSET :offset;
+
+selectPokemonById:
+SELECT id, name, image_url, types FROM pokemon_cache WHERE id = ?;
+
+selectFavoriteIds:
+SELECT id FROM favorite_pokemon;
+
+selectFavorites:
+SELECT id, name, image_url, types, captured_at, saved_at, latitude, longitude, photo_path
+FROM favorite_pokemon ORDER BY saved_at DESC;
+
+selectFavoriteById:
+SELECT id, name, image_url, types, captured_at, saved_at, latitude, longitude, photo_path
+FROM favorite_pokemon WHERE id = ?;
+
+upsertFavorite:
+INSERT OR REPLACE INTO favorite_pokemon(
+    id, name, image_url, types, captured_at, saved_at, latitude, longitude, photo_path
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+deleteFavorite:
+DELETE FROM favorite_pokemon WHERE id = ?;
